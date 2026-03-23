@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timbre Inteligente - Bienvenido</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        
+        .video-container {
+            position: relative;
+            margin: 30px 0;
+        }
+        
+        #video {
+            width: 100%;
+            max-width: 300px;
+            height: 200px;
+            border-radius: 15px;
+            background: rgba(0,0,0,0.3);
+            object-fit: cover;
+        }
+        
+        .status {
+            padding: 12px 20px;
+            border-radius: 25px;
+            margin: 15px 0;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .status.success { background: rgba(46, 204, 113, 0.3); }
+        .status.error { background: rgba(231, 76, 60, 0.3); }
+        .status.waiting { background: rgba(52, 152, 219, 0.3); animation: pulse 2s infinite; }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 10px 25px rgba(255,107,107,0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(255,107,107,0.6);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .form-group {
+            margin: 20px 0;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            background: rgba(255,255,255,0.9);
+            margin: 8px 0;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.5);
+        }
+        
+        .permissions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .permission-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 15px;
+            border-radius: 20px;
+            width: 100%;
+        }
+        
+        .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .granted { background: rgba(46, 204, 113, 0.4); }
+        .denied { background: rgba(231, 76, 60, 0.4); }
+        
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔔 Bienvenido</h1>
+        <p class="subtitle">Identifícate para abrir la puerta</p>
+        
+        <!-- Contenedor Video -->
+        <div class="video-container">
+            <video id="video" autoplay muted playsinline></video>
+        </div>
+        
+        <!-- Estado -->
+        <div id="status" class="status waiting">Solicitando permisos de cámara...</div>
+        
+        <!-- Permisos -->
+        <div class="permissions" id="permissions">
+            <div class="permission-item">
+                <div class="icon" id="camIcon">📹</div>
+                <span>Cámara</span>
+            </div>
+            <div class="permission-item">
+                <div class="icon" id="micIcon">🎤</div>
+                <span>Micrófono</span>
+            </div>
+        </div>
+        
+        <!-- Botón Video OK -->
+        <button id="videoOk" class="btn hidden" onclick="notifyOwner()">
+            ✅ Identificado - Notificar
+        </button>
+        
+        <!-- Formulario Fallback -->
+        <div id="formContainer" class="hidden">
+            <div class="form-group">
+                <input type="text" id="visitorName" placeholder="Tu nombre completo" maxlength="50">
+            </div>
+            <div class="form-group">
+                <input type="text" id="visitReason" placeholder="Motivo de la visita" maxlength="100">
+            </div>
+            <button class="btn" onclick="sendForm()">
+                🚪 Abrir Puerta
+            </button>
+        </div>
+        
+        <!-- Mensaje final -->
+        <div id="successMsg" class="status success hidden">
+            ✅ Notificado al dueño. Espera respuesta...
+        </div>
+    </div>
+
+    <script>
+        let stream = null;
+        let cameraGranted = false;
+        let micGranted = false;
+        let videoReady = false;
+
+        // 🔍 Verificar soporte WebRTC
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showForm();
+            updateStatus('error', 'Tu navegador no soporta cámara/micrófono');
+            return;
+        }
+
+        // 📹 Solicitar permisos
+        async function requestPermissions() {
+            try {
+                updateStatus('waiting', 'Solicitando permisos...');
+                
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { 
+                        width: { ideal: 640 },
+                        height: { ideal: 480 },
+                        facingMode: 'user'
+                    },
+                    audio: true
+                });
+
+                const video = document.getElementById('video');
+                video.srcObject = stream;
+                
+                video.onloadedmetadata = () => {
+                    videoReady = true;
+                    checkAllReady();
+                };
+
+                cameraGranted = true;
+                document.getElementById('camIcon').textContent = '📹';
+                document.getElementById('camIcon').classList.add('granted');
+                
+                // Verificar audio
+                const audioContext = new AudioContext();
+                const analyser = audioContext.createAnalyser();
+                const microphone = audioContext.createMediaStreamSource(stream);
+                microphone.connect(analyser);
+                micGranted = true;
+                document.getElementById('micIcon').textContent = '🎤';
+                document.getElementById('micIcon').classList.add('granted');
+                
+                updateStatus('success', '✅ Permisos concedidos');
+                checkAllReady();
+                
+            } catch (err) {
+                console.error('Error permisos:', err);
+                handlePermissionError(err);
+            }
+        }
+
+        function checkAllReady() {
+            if (cameraGranted && micGranted && videoReady) {
+                document.getElementById('videoOk').classList.remove('hidden');
+                updateStatus('success', 'Listo para notificar');
+            }
+        }
+
+        function handlePermissionError(err) {
+            if (err.name === 'NotAllowedError') {
+                updateStatus('error', '❌ Permisos denegados');
+                showForm();
+            } else if (err.name === 'NotFoundError') {
+                updateStatus('error', '❌ No se encontró cámara/micrófono');
+                showForm();
+            } else {
+                updateStatus('error', `❌ Error: ${err.message}`);
+                showForm();
+            }
+        }
+
+        function showForm() {
+            document.getElementById('permissions').classList.add('hidden');
+            document.getElementById('formContainer').classList.remove('hidden');
+            document.getElementById('videoOk').classList.add('hidden');
+        }
+
+        function updateStatus(type, message) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+
+        // 🚨 NOTIFICAR DUEÑO (con video stream)
+        async function notifyOwner() {
+            const btn = document.getElementById('videoOk');
+            btn.disabled = true;
+            btn.textContent = 'Enviando...';
+            updateStatus('waiting', 'Notificando al dueño...');
+
+            try {
+                // Capturar frame del video
+                const canvas = document.createElement('canvas');
+                canvas.width = 320;
+                canvas.height = 240;
+                canvas.getContext('2d').drawImage(document.getElementById('video'), 0, 0, 320, 240);
+                const photo = canvas.toDataURL('image/jpeg', 0.8);
+
+                // Enviar datos al ESP32
+                const response = await fetch('/notify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        hasVideo: true,
+                        photo: photo,
+                        timestamp: Date.now()
+                    })
+                });
+
+                if (response.ok) {
+                    document.getElementById('successMsg').classList.remove('hidden');
+                    updateStatus('success', '✅ Dueño notificado');
+                } else {
+                    throw new Error('Error servidor');
+                }
+            } catch (err) {
+                console.error('Error notificación:', err);
+                updateStatus('error', 'Error de conexión');
+                btn.disabled = false;
+                btn.textContent = 'Reintentar';
+            }
+        }
+
+        // 📝 FORMULARIO MANUAL
+        function sendForm() {
+            const name = document.getElementById('visitorName').value.trim();
+            const reason = document.getElementById('visitReason').value.trim();
+
+            if (!name || !reason) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+
+            const btn = event.target;
+            btn.disabled = true;
+            btn.textContent = 'Enviando...';
+
+            fetch('/notify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: name,
+                    reason: reason,
+                    hasVideo: false,
+                    timestamp: Date.now()
+                })
+            }).then(response => {
+                if (response.ok) {
+                    document.getElementById('successMsg').classList.remove('hidden');
+                    updateStatus('success', '✅ Solicitud enviada');
+                } else {
+                    throw new Error();
+                }
+            }).catch(err => {
+                alert('Error de conexión');
+                btn.disabled = false;
+                btn.textContent = '🚪 Abrir Puerta';
+            });
+        }
+
+        // Iniciar al cargar
+        window.addEventListener('load', requestPermissions);
+
+        // Parar stream al cerrar
+        window.addEventListener('beforeunload', () => {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+        });
+    </script>
+</body>
+</html>
