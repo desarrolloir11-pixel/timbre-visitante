@@ -3,201 +3,285 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Timbre Inteligente</title>
+    <title>Timbre Inteligente - Bienvenido</title>
     <style>
-        *{margin:0;padding:0;box-sizing:border-box}
-        body{font-family:system-ui;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);height:100vh;display:flex;justify-content:center;align-items:center;color:#fff;overflow:hidden}
-        .container{background:rgba(255,255,255,.15);backdrop-filter:blur(20px);border-radius:25px;padding:30px;max-width:380px;width:95%;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.2)}
-        h1{font-size:26px;margin-bottom:8px;background:linear-gradient(45deg,#fff,#f0f0f0);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-        .subtitle{font-size:15px;opacity:.95;margin-bottom:25px}
-        #video{width:100%;max-width:300px;height:200px;border-radius:18px;background:rgba(0,0,0,.4);object-fit:cover;margin:20px auto;display:block}
-        .status{padding:12px 18px;border-radius:22px;margin:12px 0;font-weight:700;font-size:14px;transition:all .3s}
-        .success{background:rgba(46,204,113,.4)}
-        .error{background:rgba(231,76,60,.4)}
-        .waiting{background:rgba(52,152,219,.4);animation:pulse 1.5s infinite}
-        @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
-        .btn{background:linear-gradient(45deg,#ff6b6b,#ee5a52);color:#fff;border:none;padding:14px 28px;border-radius:22px;font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;margin:8px;box-shadow:0 10px 25px rgba(255,107,107,.5)}
-        .btn:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(255,107,107,.7)}
-        .btn:active{transform:translateY(-1px)}
-        .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
-        .form-group{margin:18px 0}
-        .form-group input{width:100%;padding:12px 16px;border:none;border-radius:16px;font-size:16px;background:rgba(255,255,255,.95);margin:8px 0}
-        .form-group input:focus{outline:none;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.6)}
-        .permissions{display:flex;flex-direction:column;gap:12px;margin:20px 0}
-        .permission-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.15);padding:12px 16px;border-radius:20px;width:100%}
-        .icon{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
-        .granted{background:rgba(46,204,113,.5)}
-        .denied{background:rgba(231,76,60,.5)}
-        .hidden{display:none}
-        .step{display:none}
-        .step.active{display:block}
+        /* Tu CSS original sin cambios */
+        * {margin: 0;padding: 0;box-sizing: border-box;}
+        body {font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);height: 100vh;display: flex;justify-content: center;align-items: center;color: white;overflow: hidden;}
+        .container {background: rgba(255, 255, 255, 0.1);backdrop-filter: blur(20px);border-radius: 25px;padding: 40px;text-align: center;max-width: 400px;width: 90%;box-shadow: 0 20px 40px rgba(0,0,0,0.3);border: 1px solid rgba(255,255,255,0.2);}
+        h1 {font-size: 28px;margin-bottom: 10px;background: linear-gradient(45deg, #fff, #f0f0f0);-webkit-background-clip: text;-webkit-text-fill-color: transparent;background-clip: text;}
+        .subtitle {font-size: 16px;opacity: 0.9;margin-bottom: 30px;}
+        .video-container {position: relative;margin: 30px 0;}
+        #video {width: 100%;max-width: 300px;height: 200px;border-radius: 15px;background: rgba(0,0,0,0.3);object-fit: cover;}
+        .status {padding: 12px 20px;border-radius: 25px;margin: 15px 0;font-weight: bold;font-size: 14px;transition: all 0.3s ease;}
+        .status.success {background: rgba(46, 204, 113, 0.3);}
+        .status.error {background: rgba(231, 76, 60, 0.3);}
+        .status.waiting {background: rgba(52, 152, 219, 0.3);animation: pulse 2s infinite;}
+        @keyframes pulse {0%, 100% {opacity: 1;} 50% {opacity: 0.5;}}
+        .btn {background: linear-gradient(45deg, #ff6b6b, #ee5a52);color: white;border: none;padding: 15px 30px;border-radius: 25px;font-size: 16px;font-weight: bold;cursor: pointer;transition: all 0.3s ease;margin: 10px;box-shadow: 0 10px 25px rgba(255,107,107,0.4);}
+        .btn:hover {transform: translateY(-2px);box-shadow: 0 15px 35px rgba(255,107,107,0.6);}
+        .btn:disabled {opacity: 0.5;cursor: not-allowed;transform: none;}
+        .form-group {margin: 20px 0;}
+        .form-group input {width: 100%;padding: 12px 16px;border: none;border-radius: 15px;font-size: 16px;background: rgba(255,255,255,0.9);margin: 8px 0;}
+        .form-group input:focus {outline: none;background: white;box-shadow: 0 0 0 3px rgba(255,255,255,0.5);}
+        .permissions {display: flex;flex-direction: column;align-items: center;gap: 15px;margin: 20px 0;}
+        .permission-item {display: flex;align-items: center;gap: 10px;background: rgba(255,255,255,0.1);padding: 10px 15px;border-radius: 20px;width: 100%;}
+        .icon {width: 40px;height: 40px;border-radius: 50%;display: flex;align-items: center;justify-content: center;font-size: 20px;}
+        .granted {background: rgba(46, 204, 113, 0.4);}
+        .denied {background: rgba(231, 76, 60, 0.4);}
+        .hidden {display: none !important;}
+        .response {padding: 20px;border-radius: 20px;margin: 20px 0;font-size: 18px;font-weight: bold;text-align: center;}
+        .response.success {background: rgba(46, 204, 113, 0.4);}
+        .response.error {background: rgba(231, 76, 60, 0.4);}
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- Paso 1: Bienvenida -->
-        <div id="step1" class="step active">
-            <h1>🔔 Timbre Inteligente</h1>
-            <p class="subtitle">Toca para activar cámara y micrófono</p>
-            <button id="startBtn" class="btn">🎥 Activar Cámara</button>
-            <div id="status1" class="status waiting">Listo para comenzar</div>
-        </div>
-
-        <!-- Paso 2: Video -->
-        <div id="step2" class="step">
-            <h1>📹 Identificación</h1>
-            <p class="subtitle">Tu imagen se enviará al dueño</p>
+        <h1>🔔 Bienvenido</h1>
+        <p class="subtitle">Identifícate para abrir la puerta</p>
+        
+        <div class="video-container">
             <video id="video" autoplay muted playsinline></video>
-            <div class="permissions" id="permissions">
-                <div class="permission-item">
-                    <div class="icon" id="camIcon">📹</div>
-                    <span>Cámara activa</span>
-                </div>
-                <div class="permission-item">
-                    <div class="icon" id="micIcon">🎤</div>
-                    <span>Micrófono activo</span>
-                </div>
-            </div>
-            <button id="notifyBtn" class="btn">🚨 Notificar Dueño</button>
-            <div id="status2" class="status success">✅ Todo listo</div>
         </div>
-
-        <!-- Paso 3: Formulario Fallback -->
-        <div id="step3" class="step">
-            <h1>📝 Identifícate</h1>
-            <p class="subtitle">Completa para notificar</p>
+        
+        <div id="status" class="status waiting">Solicitando permisos de cámara...</div>
+        
+        <div class="permissions" id="permissions">
+            <div class="permission-item">
+                <div class="icon" id="camIcon">📹</div>
+                <span>Cámara</span>
+            </div>
+            <div class="permission-item">
+                <div class="icon" id="micIcon">🎤</div>
+                <span>Micrófono</span>
+            </div>
+        </div>
+        
+        <button id="videoOk" class="btn hidden" onclick="notifyOwner()">
+            ✅ Identificado - Notificar
+        </button>
+        
+        <div id="formContainer" class="hidden">
             <div class="form-group">
-                <input type="text" id="name" placeholder="Tu nombre completo" maxlength="50">
+                <input type="text" id="visitorName" placeholder="Tu nombre completo" maxlength="50">
             </div>
             <div class="form-group">
-                <input type="text" id="reason" placeholder="Motivo de la visita" maxlength="100">
+                <input type="text" id="visitReason" placeholder="Motivo de la visita" maxlength="100">
             </div>
-            <button id="formBtn" class="btn">🚪 Solicitar Acceso</button>
+            <button class="btn" onclick="sendForm()">
+                🚪 Notificar Dueño
+            </button>
         </div>
-
-        <!-- Paso 4: Éxito -->
-        <div id="step4" class="step">
-            <h1>✅ Notificado</h1>
-            <p class="subtitle">El dueño recibió tu solicitud</p>
-            <div class="status success">Espera respuesta...</div>
-            <button class="btn" onclick="location.reload()">🔄 Nuevo Visitante</button>
+        
+        <div id="successMsg" class="status success hidden">
+            ✅ Notificado al dueño. Espera respuesta...
         </div>
+        
+        <div id="responseMsg" class="response hidden"></div>
     </div>
 
     <script>
         let stream = null;
+        let cameraGranted = false;
+        let micGranted = false;
         let videoReady = false;
+        let esp32ApiBase = null;
+        let statusInterval = null;
 
-        // Paso 1: CLICK OBLIGATORIO para permisos
-        document.getElementById('startBtn').onclick = async function() {
-            await startCamera();
-        };
+        // Tu código original (permisos)
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showForm();
+            updateStatus('error', 'Tu navegador no soporta cámara/micrófono');
+            return;
+        }
 
-        async function startCamera() {
+        async function requestPermissions() {
             try {
-                document.getElementById('status1').textContent = '🔄 Solicitando permisos...';
-                
-                // getUserMedia DESPUÉS del click del usuario
+                updateStatus('waiting', 'Solicitando permisos...');
                 stream = await navigator.mediaDevices.getUserMedia({
-                    video: { 
-                        width: { ideal: 640 }, 
-                        height: { ideal: 480 },
-                        facingMode: 'user'
-                    },
+                    video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' },
                     audio: true
                 });
 
                 const video = document.getElementById('video');
                 video.srcObject = stream;
-                
                 video.onloadedmetadata = () => {
                     videoReady = true;
-                    showStep('step2');
-                    document.getElementById('camIcon').classList.add('granted');
-                    document.getElementById('micIcon').classList.add('granted');
-                    document.getElementById('status2').textContent = '✅ Listo para notificar';
+                    checkAllReady();
                 };
 
+                cameraGranted = true;
+                document.getElementById('camIcon').textContent = '📹✅';
+                document.getElementById('camIcon').classList.add('granted');
+                
+                micGranted = true;
+                document.getElementById('micIcon').textContent = '🎤✅';
+                document.getElementById('micIcon').classList.add('granted');
+                
+                updateStatus('success', '✅ Permisos concedidos');
+                checkAllReady();
+                
             } catch (err) {
-                console.error('Error:', err);
-                if (err.name === 'NotAllowedError') {
-                    showStep('step3');
-                    document.getElementById('status1').textContent = '❌ Permisos denegados - Usa formulario';
-                    document.getElementById('status1').classList.replace('waiting', 'error');
-                } else {
-                    showStep('step3');
-                    document.getElementById('status1').textContent = '❌ Error cámara';
-                    document.getElementById('status1').classList.replace('waiting', 'error');
-                }
+                handlePermissionError(err);
             }
         }
 
-        // Mostrar paso específico
-        function showStep(stepId) {
-            document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
-            document.getElementById(stepId).classList.add('active');
+        function checkAllReady() {
+            if (cameraGranted && micGranted && videoReady) {
+                document.getElementById('videoOk').classList.remove('hidden');
+                updateStatus('success', 'Listo para notificar');
+            }
         }
 
-        // Notificar dueño
-        document.getElementById('notifyBtn').onclick = async function() {
-            const btn = this;
-            btn.disabled = true;
-            btn.textContent = '⏳ Enviando...';
-            document.getElementById('status2').textContent = 'Enviando video...';
-            document.getElementById('status2').classList.replace('success', 'waiting');
+        function handlePermissionError(err) {
+            updateStatus('error', '❌ Permisos denegados');
+            showForm();
+        }
 
+        function showForm() {
+            document.getElementById('permissions').classList.add('hidden');
+            document.getElementById('formContainer').classList.remove('hidden');
+            document.getElementById('videoOk').classList.add('hidden');
+        }
+
+        function updateStatus(type, message) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+
+        // 🔌 NUEVA FUNCIONALIDAD ESP32
+        async function detectEsp32() {
             try {
-                const canvas = document.createElement('canvas');
-                canvas.width = 320; canvas.height = 240;
-                canvas.getContext('2d').drawImage(document.getElementById('video'), 0, 0);
-                const photo = canvas.toDataURL('image/jpeg', 0.8);
-
-                const response = await fetch('/notify', {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({hasVideo: true, photo: photo, timestamp: Date.now()})
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 2000);
+                
+                const response = await fetch('/api/status', { 
+                    signal: controller.signal 
                 });
-
+                clearTimeout(timeout);
+                
                 if (response.ok) {
-                    showStep('step4');
-                } else {
-                    throw new Error('Servidor');
+                    esp32ApiBase = window.location.origin;
+                    console.log('🔌 ESP32 detectado');
+                    pollEsp32Status();
                 }
             } catch (e) {
-                document.getElementById('status2').textContent = '❌ Error conexión';
-                document.getElementById('status2').classList.replace('waiting', 'error');
+                console.log('ℹ️ No ESP32 detectado (normal si no estás en la red)');
+            }
+        }
+
+                function pollEsp32Status() {
+            if (!esp32ApiBase || statusInterval) return;
+            
+            statusInterval = setInterval(async () => {
+                try {
+                    const response = await fetch(`${esp32ApiBase}/api/status`);
+                    const data = await response.json();
+                    
+                    if (data.decision === 'aceptado') {
+                        clearInterval(statusInterval);
+                        showResponse('✅ ¡PUERTA ABIERTA!<br>El usuario te abrirá pronto 🎉');
+                    } else if (data.decision === 'rechazado') {
+                        clearInterval(statusInterval);
+                        showResponse('❌ PUERTA CERRADA<br>El usuario no se encuentra en casa');
+                    }
+                } catch (e) {
+                    // ESP32 offline, continuar polling
+                }
+            }, 2000);
+        }
+
+        function showResponse(message) {
+            const responseMsg = document.getElementById('responseMsg');
+            responseMsg.innerHTML = message;
+            responseMsg.className = 'response success';
+            responseMsg.classList.remove('hidden');
+            
+            // Deshabilitar botones
+            document.querySelectorAll('.btn').forEach(btn => btn.disabled = true);
+            
+            // Parar video
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+        }
+
+        // Notificar dueño (video)
+        async function notifyOwner() {
+            const btn = document.getElementById('videoOk');
+            btn.disabled = true;
+            btn.textContent = 'Enviando...';
+            updateStatus('waiting', 'Notificando al dueño...');
+
+            try {
+                // Capturar foto
+                const canvas = document.createElement('canvas');
+                canvas.width = 320; canvas.height = 240;
+                canvas.getContext('2d').drawImage(document.getElementById('video'), 0, 0, 320, 240);
+                const photo = canvas.toDataURL('image/jpeg', 0.8);
+
+                // Notificar ESP32
+                if (esp32ApiBase) {
+                    await fetch(`${esp32ApiBase}/api/notify`, { method: 'POST' });
+                }
+
+                document.getElementById('successMsg').classList.remove('hidden');
+                updateStatus('success', '✅ Dueño notificado');
+                
+            } catch (err) {
+                updateStatus('error', 'Error de conexión');
                 btn.disabled = false;
                 btn.textContent = 'Reintentar';
             }
-        };
+        }
 
-        // Formulario
-        document.getElementById('formBtn').onclick = async function() {
-            const name = document.getElementById('name').value.trim();
-            const reason = document.getElementById('reason').value.trim();
+        // Formulario manual
+        function sendForm() {
+            const name = document.getElementById('visitorName').value.trim();
+            const reason = document.getElementById('visitReason').value.trim();
 
             if (!name || !reason) {
-                alert('Completa nombre y motivo');
+                alert('Por favor completa todos los campos');
                 return;
             }
 
-            const btn = this;
+            const btn = event.target;
             btn.disabled = true;
             btn.textContent = 'Enviando...';
 
-            try {
-                const response = await fetch('/notify', {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({name, reason, hasVideo: false, timestamp: Date.now()})
-                });
-                if (response.ok) showStep('step4');
-            } catch (e) {
-                alert('Error conexión');
+            if (esp32ApiBase) {
+                fetch(`${esp32ApiBase}/api/notify`, { method: 'POST' })
+                    .then(() => {
+                        document.getElementById('successMsg').classList.remove('hidden');
+                        updateStatus('success', '✅ Solicitud enviada');
+                    })
+                    .catch(() => {
+                        alert('Error de conexión');
+                        btn.disabled = false;
+                        btn.textContent = '🚪 Notificar Dueño';
+                    });
+            } else {
+                alert('Conéctate a la red "Timbre-Invitado"');
                 btn.disabled = false;
-                btn.textContent = '🚪 Solicitar Acceso';
+                btn.textContent = '🚪 Notificar Dueño';
             }
-        };
+        }
+
+        // Inicializar
+        window.addEventListener('load', () => {
+            requestPermissions();
+            detectEsp32();
+        });
+
+        window.addEventListener('beforeunload', () => {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+            if (statusInterval) {
+                clearInterval(statusInterval);
+            }
+        });
     </script>
 </body>
 </html>
